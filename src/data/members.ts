@@ -3,6 +3,13 @@ import type { Member } from '../types/content';
 // 现役成员
 export const activeMembers: Member[] = [
 	{
+		name: '启明',
+		role: 'WEB',
+		image: '启明.jpg',
+		link: '',
+		bio: '2025 级 虽然现在才傍晚六点，但我已经开始想你了。',
+	},
+	{
 		name: 'Spiral',
 		role: 'WEB',
 		image: 'Spiral.jpg',
