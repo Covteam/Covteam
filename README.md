@@ -136,6 +136,8 @@ pnpm astro -- --help
 
 ## 维护建议
 
+- 成员的 `grade` 填入学年份（如 `2025`），未知填 `null`。`bio` 只写简介，留空时不占行。方向填 `role`，配色在 `src/styles/team.css` 的 `.member-role` 下维护。
+- 比赛记录在 `src/data/site.ts` 的 `achievements` 中维护，每条包含四位年份。页面自动生成选项并默认选中最新年份。
 - 新增成员时把头像放入 `src/assets/avatars/`，并在 `src/data/members.ts` 的 `image` 字段填写文件名（如 `'Spiral.jpg'`，留空使用默认头像；文件名写错会导致构建失败）；奖项、方向与招新信息修改 `src/data/site.ts`
 - 调整首页结构时，优先在 `src/components/team/` 中拆分和维护
 - 如果后续要清理图片资源，建议统一 `public/img/` 中的命名风格

@@ -235,31 +235,74 @@ details[open] svg {
 	font-size: 0.9375rem;
 	line-height: 1.85;
 }
+#honor .section-heading {
+	margin-bottom: 16px;
+}
+.years {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: clamp(4px, 1vw, 14px);
+}
+.years button {
+	min-height: 44px;
+	min-width: 48px;
+	padding-inline: 4px;
+	color: var(--text-muted);
+	font: 400 1.5rem/1 var(--display);
+}
+.years button:first-child {
+	font:
+		550 0.875rem system-ui,
+		sans-serif;
+}
+.years button:hover,
+.years button[aria-pressed='true'] {
+	color: var(--accent);
+}
+.years button[aria-pressed='true'] {
+	box-shadow: inset 0 -2px var(--accent);
+}
+.year-select {
+	display: none;
+}
 .results {
+	border-top: 1px solid var(--line);
 	list-style: none;
 	padding: 0;
 }
 .results li {
 	display: grid;
 	align-items: baseline;
-	grid-template-columns: 96px 1fr auto;
+	grid-template-columns: 66px minmax(0, 1fr) auto;
 	gap: 16px;
 	padding: 17px 0;
 	border-bottom: 1px solid var(--line);
+}
+.results.single-year li {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+.results.single-year .event-year {
+	display: none;
 }
 .event-year {
 	color: var(--text-muted);
 	font: 500 1rem var(--display);
 	font-variant-numeric: tabular-nums;
 }
+.event-name {
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
 .results strong {
+	white-space: nowrap;
 	color: var(--accent);
 	font-weight: 550;
 	font-size: 0.9375rem;
 }
 .member-grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 	gap: 38px clamp(22px, 3.5vw, 54px);
 }
 .member {
@@ -273,15 +316,17 @@ details[open] svg {
 	border-radius: 50%;
 	background: var(--soft);
 }
-.member h3,
+.member-heading,
 .member h3 a {
 	display: flex;
 	align-items: center;
 }
-.member h3 {
-	gap: 4px 12px;
+.member-heading {
+	gap: 4px 9px;
 	flex-wrap: wrap;
-	margin: 3px 0 8px;
+	margin-top: 3px;
+}
+.member h3 {
 	font-size: 1.08rem;
 }
 .member h3 a {
@@ -298,12 +343,49 @@ details[open] svg {
 .member h3 a:hover {
 	text-decoration: underline;
 }
-.member-role {
-	font: 500 0.75rem var(--display);
-	letter-spacing: 0.04em;
+.member-grade {
+	font-size: 0.8125rem;
 	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.member-role {
+	color: var(--text-muted);
+	background: color-mix(in srgb, currentColor 9%, white);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font: 400 1.1875rem/1 var(--display);
+	letter-spacing: 0.025em;
+	white-space: nowrap;
+}
+.member-role[data-role='WEB' i] {
+	color: var(--accent);
+}
+.member-role[data-role='PWN' i] {
+	color: #b43350;
+}
+.member-role[data-role='RE' i] {
+	color: #7041bc;
+}
+.member-role[data-role='MISC' i] {
+	color: #007068;
+}
+.member-role[data-role='CRYPTO' i] {
+	color: #965200;
+}
+.member-role[data-role='MOBILE' i] {
+	color: #a33487;
+}
+.member-role[data-role='网络'] {
+	color: #036683;
+}
+.member-role:is([data-role='成员'], [data-role='网络']) {
+	font:
+		500 0.75rem/1.4 system-ui,
+		sans-serif;
 }
 .member p {
+	margin-top: 7px;
 	font-size: 0.9rem;
 }
 .recruitment {
@@ -390,11 +472,8 @@ summary::-webkit-details-marker {
 	border-radius: 50%;
 }
 @media (max-width: 1023px) {
-	.directions,
-	.member-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 	.directions {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 32px 44px;
 	}
 	.footer-links {
@@ -446,8 +525,35 @@ summary::-webkit-details-marker {
 	.site-nav:has(.nav-toggle[hidden]) {
 		position: relative;
 	}
+	.years button {
+		display: none;
+	}
+	.year-select {
+		position: relative;
+		display: flex;
+		align-items: center;
+		color: var(--accent);
+	}
+	.year-select select {
+		appearance: none;
+		font:
+			550 1rem system-ui,
+			sans-serif;
+		color: inherit;
+		background: transparent;
+		padding: 0 25px 0 10px;
+		border: 0;
+		min-height: 44px;
+		cursor: pointer;
+	}
+	.year-select svg {
+		position: absolute;
+		right: 2px;
+		pointer-events: none;
+	}
 	.results li {
-		grid-template-columns: 46px 1fr auto;
+		grid-template-columns: 36px minmax(0, 1fr) auto;
+		align-items: center;
 		gap: 10px;
 		font-size: 0.9rem;
 	}
@@ -499,7 +605,25 @@ summary::-webkit-details-marker {
 		font-size: 0.9rem;
 	}
 }
+@media (max-width: 360px) {
+	.member {
+		grid-template-columns: 48px minmax(0, 1fr);
+		gap: 12px;
+	}
+	.member img {
+		width: 48px;
+		height: 48px;
+	}
+	.member-heading {
+		column-gap: 7px;
+	}
+	.member h3 {
+		font-size: 1rem;
+	}
+}
 @media print {
+	.years,
+	#honor .count,
 	.site-nav,
 	.hero-actions,
 	.section-toggle,
@@ -510,6 +634,13 @@ summary::-webkit-details-marker {
 	.section {
 		padding-block: 22px;
 	}
+	.results.single-year li {
+		grid-template-columns: 60px 1fr auto;
+	}
+	.results.single-year .event-year {
+		display: block;
+	}
+	.results li[hidden],
 	[data-progressive-item][hidden] {
 		display: grid !important;
 	}

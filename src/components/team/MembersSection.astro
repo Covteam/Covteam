@@ -40,22 +40,29 @@ const listId = `${id}-list`;
 							decoding="async"
 						/>
 						<div>
-							<h3>
-								{homepage ? (
-									<a
-										href={homepage}
-										target="_blank"
-										rel="noopener noreferrer"
-										aria-label={`访问 ${member.name} 的主页（在新标签页打开）`}
-									>
-										{member.name} <ArrowUpRight size={16} />
-									</a>
-								) : (
-									member.name
+							<div class="member-heading">
+								<h3>
+									{homepage ? (
+										<a
+											href={homepage}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`访问 ${member.name} 的主页（在新标签页打开）`}
+										>
+											{member.name} <ArrowUpRight size={16} />
+										</a>
+									) : (
+										member.name
+									)}
+								</h3>
+								<span class="member-role" data-role={member.role}>
+									{member.role}
+								</span>
+								{member.grade !== null && (
+									<span class="member-grade">{member.grade}级</span>
 								)}
-								<span class="member-role">{member.role}</span>
-							</h3>
-							<p>{member.bio}</p>
+							</div>
+							{member.bio && <p>{member.bio}</p>}
 						</div>
 					</article>
 				);

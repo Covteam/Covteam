@@ -1,42 +1,94 @@
 ---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import SectionHeading from './SectionHeading.astro';
-import MoreButton from './MoreButton.astro';
 import { parseAchievement } from '../../data/records';
 interface Props {
 	items: string[];
-	initialVisible?: number;
 }
-const { items, initialVisible = 6 } = Astro.props;
+const { items } = Astro.props;
 const records = items
 	.map(parseAchievement)
 	.sort((a, b) => b.year.localeCompare(a.year));
+const years = [...new Set(records.map((r) => r.year).filter(Boolean))];
+const latestYear = years[0];
+const choices = ['', ...years];
 ---
 
-<section
-	class="wrap section"
-	id="honor"
-	data-progressive-disclosure
-	data-initial-visible={initialVisible}
->
-	<SectionHeading title="比赛成绩" count={items.length} />
+<section id="honor" class="wrap section">
+	<SectionHeading title="比赛成绩" count={records.length}>
+		<div class="years" role="group" aria-label="按年份查看成绩" hidden>
+			{
+				choices.map((year) => (
+					<button
+						type="button"
+						aria-pressed={year === latestYear}
+						data-year={year}
+						aria-controls="honor-list"
+					>
+						{year || '全部'}
+					</button>
+				))
+			}
+			<label class="year-select">
+				<select aria-label="比赛年份" aria-controls="honor-list">
+					{
+						choices.map((year) => (
+							<option value={year} selected={year === latestYear}>
+								{year ? year + ' 年' : '全部年份'}
+							</option>
+						))
+					}
+				</select>
+				<ChevronDown size={16} />
+			</label>
+		</div>
+	</SectionHeading>
 	<ul id="honor-list" class="results">
 		{
 			records.map((record) => (
-				<li data-progressive-item>
+				<li data-year={record.year}>
 					<span class="event-year">{record.year}</span>
-					<span>{record.name}</span>
+					<span class="event-name">{record.name}</span>
 					<strong>{record.result}</strong>
 				</li>
 			))
 		}
 	</ul>
-	{
-		items.length > initialVisible && (
-			<MoreButton
-				id="honor-list"
-				label={`查看全部 ${items.length} 项成绩`}
-				collapse="收起历年成绩"
-			/>
-		)
-	}
 </section>
+
+<script>
+	const switcher = document.querySelector<HTMLElement>('#honor .years');
+	const count = document.querySelector<HTMLElement>('#honor .count');
+	const list = document.querySelector<HTMLUListElement>('#honor-list');
+	const select = switcher?.querySelector('select');
+	if (switcher && list && select) {
+		const buttons = Array.from(switcher.querySelectorAll('button'));
+		const rows = Array.from(list.querySelectorAll('li'));
+		count?.setAttribute('aria-live', 'polite');
+		const showYear = (year: string) => {
+			select.value = year;
+			let visible = 0;
+			for (const row of rows) {
+				row.hidden = !!year && row.dataset.year !== year;
+				if (!row.hidden) visible++;
+			}
+			for (const button of buttons)
+				button.setAttribute(
+					'aria-pressed',
+					String(button.dataset.year === year),
+				);
+			list.classList.toggle('single-year', !!year);
+			if (count) count.textContent = String(visible);
+		};
+		if (buttons.length > 1) {
+			switcher.hidden = false;
+			buttons.forEach((button) =>
+				button.addEventListener('click', () =>
+					showYear(button.dataset.year ?? ''),
+				),
+			);
+			select.addEventListener('change', () => showYear(select.value));
+			showYear(select.value);
+		}
+	}
+</script>

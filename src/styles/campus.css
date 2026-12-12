@@ -19,9 +19,6 @@
 .event-year {
 	font: 400 1.375rem/1 var(--display);
 }
-.member-role {
-	font: 400 1rem/1 var(--display);
-}
 .site-nav {
 	box-shadow: 0 1px rgba(25, 72, 119, 0.07);
 }
