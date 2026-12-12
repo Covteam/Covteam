@@ -5,8 +5,9 @@ import type {
 	SiteLink,
 } from '../types/content';
 
-// 首屏数字雨彩蛋。修改后重新构建，点击狼眼处的 2 查看。
 export const rainFlag = 'flag{Hello_CTF!}';
+
+export const contactEmail = 'contact@covteam.org';
 
 export const navigationLinks: SiteLink[] = [
 	{ href: '#top', label: '首页' },
@@ -65,7 +66,7 @@ export const footerGroups: FooterGroup[] = [
 	},
 	{
 		title: '其他资源',
-		links: [{ href: 'mailto:contact@covteam.org', label: '联系我们' }],
+		links: [{ href: `mailto:${contactEmail}`, label: '联系我们' }],
 	},
 ];
 
@@ -74,7 +75,7 @@ export const achievements: string[] = [
 	'2026 第三届网络安全防护治理赛项国内决赛 三等奖',
 	'2026 第三届网络安全防护治理赛项西部赛区 二等奖',
 	'2026 四川省大学生信息安全技术大赛 二等奖',
-	'2026 四川省大学生信息安全竞赛 三等奖',
+	'2026 四川省大学生信息安全技术大赛 三等奖',
 	'2026 中国工业互联网安全大赛 三等奖',
 	'2026 第十届御网杯网络安全大赛 一等奖',
 	'2026 全国大学生信息安全竞赛重庆赛区 三等奖',

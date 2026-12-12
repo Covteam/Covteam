@@ -1,6 +1,7 @@
 ---
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Mail from '@lucide/astro/icons/mail';
+import { contactEmail } from '../../data/site';
 import type { RecruitmentData } from '../../types/content';
 interface Props {
 	recruitment: RecruitmentData;
@@ -18,8 +19,8 @@ const topics = [
 		<div>
 			<h2>加入我们</h2>
 			<p>面向西华大学全校同学。{recruitment.news.join('')}</p>
-			<a class="action" href="mailto:covteam@yeah.net"
-				><Mail size={18} />covteam@yeah.net</a
+			<a class="action" href={`mailto:${contactEmail}`}
+				><Mail size={18} />{contactEmail}</a
 			>
 		</div>
 		<div class="topics">
