@@ -1,0 +1,23 @@
+---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+interface Props {
+	id: string;
+	label: string;
+	collapse: string;
+}
+const { id, label, collapse } = Astro.props;
+---
+
+<button
+	class="section-toggle"
+	type="button"
+	hidden
+	aria-expanded="false"
+	aria-controls={id}
+	data-progressive-toggle
+	data-expand-label={label}
+	data-collapse-label={collapse}
+>
+	<span data-progressive-label>{label}</span>
+	<ChevronDown size={16} />
+</button>

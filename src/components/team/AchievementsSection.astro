@@ -1,68 +1,94 @@
 ---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import SectionHeading from './SectionHeading.astro';
+import { parseAchievement } from '../../data/records';
 interface Props {
 	items: string[];
-	initialVisible?: number;
 }
-const { items, initialVisible = 6 } = Astro.props;
-const isProgressive = items.length > initialVisible;
+const { items } = Astro.props;
 const records = items
-	.map((item) => ({
-		text: item,
-		year: item.match(/\b20\d{2}\b/)?.[0] ?? '记录',
-	}))
+	.map(parseAchievement)
 	.sort((a, b) => b.year.localeCompare(a.year));
+const years = [...new Set(records.map((r) => r.year).filter(Boolean))];
+const latestYear = years[0];
+const choices = ['', ...years];
 ---
 
-<section
-	class="section section-highlight"
-	id="honor"
-	data-progressive-disclosure={isProgressive ? '' : undefined}
-	data-initial-visible={isProgressive ? initialVisible : undefined}
->
-	<SectionHeading
-		kicker="02 / Field notes"
-		title="赛场上的足迹。"
-		description="从区域赛到全国赛，留下的不只有名次，还有一起调试到最后的记忆。以下为已收录的比赛成绩。"
-	/>
-	<div class="section-content">
-		<ul class="achievement-list" id="honor-list">
+<section id="honor" class="wrap section">
+	<SectionHeading title="比赛成绩" count={records.length}>
+		<div class="years" role="group" aria-label="按年份查看成绩" hidden>
 			{
-				records.map((item) => (
-					<li
-						class="achievement-item"
-						data-progressive-item={isProgressive ? '' : undefined}
+				choices.map((year) => (
+					<button
+						type="button"
+						aria-pressed={year === latestYear}
+						data-year={year}
+						aria-controls="honor-list"
 					>
-						<>
-							<span class="achievement-year">{item.year}</span>
-							<p>{item.text.replace(/^20\d{2}\s*/, '')}</p>
-						</>
-					</li>
+						{year || '全部'}
+					</button>
 				))
 			}
-		</ul>
+			<label class="year-select">
+				<select aria-label="比赛年份" aria-controls="honor-list">
+					{
+						choices.map((year) => (
+							<option value={year} selected={year === latestYear}>
+								{year ? year + ' 年' : '全部年份'}
+							</option>
+						))
+					}
+				</select>
+				<ChevronDown size={16} />
+			</label>
+		</div>
+	</SectionHeading>
+	<ul id="honor-list" class="results">
 		{
-			isProgressive && (
-				<div class="section-actions">
-					<button
-						class="section-toggle"
-						type="button"
-						hidden
-						aria-expanded="false"
-						aria-controls="honor-list"
-						data-progressive-toggle
-						data-expand-label={`查看全部 ${items.length} 项奖项`}
-						data-collapse-label="收起历年奖项"
-					>
-						<>
-							<span data-progressive-label>查看全部 {items.length} 项奖项</span>
-							<span class="toggle-icon" aria-hidden="true">
-								↓
-							</span>
-						</>
-					</button>
-				</div>
-			)
+			records.map((record) => (
+				<li data-year={record.year}>
+					<span class="event-year">{record.year}</span>
+					<span class="event-name">{record.name}</span>
+					<strong>{record.result}</strong>
+				</li>
+			))
 		}
-	</div>
+	</ul>
 </section>
+
+<script>
+	const switcher = document.querySelector<HTMLElement>('#honor .years');
+	const count = document.querySelector<HTMLElement>('#honor .count');
+	const list = document.querySelector<HTMLUListElement>('#honor-list');
+	const select = switcher?.querySelector('select');
+	if (switcher && list && select) {
+		const buttons = Array.from(switcher.querySelectorAll('button'));
+		const rows = Array.from(list.querySelectorAll('li'));
+		count?.setAttribute('aria-live', 'polite');
+		const showYear = (year: string) => {
+			select.value = year;
+			let visible = 0;
+			for (const row of rows) {
+				row.hidden = !!year && row.dataset.year !== year;
+				if (!row.hidden) visible++;
+			}
+			for (const button of buttons)
+				button.setAttribute(
+					'aria-pressed',
+					String(button.dataset.year === year),
+				);
+			list.classList.toggle('single-year', !!year);
+			if (count) count.textContent = String(visible);
+		};
+		if (buttons.length > 1) {
+			switcher.hidden = false;
+			buttons.forEach((button) =>
+				button.addEventListener('click', () =>
+					showYear(button.dataset.year ?? ''),
+				),
+			);
+			select.addEventListener('change', () => showYear(select.value));
+			showYear(select.value);
+		}
+	}
+</script>

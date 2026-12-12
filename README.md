@@ -1,6 +1,8 @@
 # 西华大学Covteam战队主页
 
-Git Page: https://covteam.github.io/Covteam/
+站点地址由 `astro.config.mjs` 管理，当前基路径为 `/`。
+
+当前方案为「晴空数雨」。首页重构见 [规格与验收范围](docs/home-redesign-spec.md) 和 [更新记录](docs/CHANGELOG.md)。
 
 ## 团队介绍
 
@@ -39,14 +41,13 @@ Git Page: https://covteam.github.io/Covteam/
 /
 ├── public/
 │   ├── favicon.ico
-│   ├── favicon.svg
-│   └── img/                        # 原样发布的图片（Hero SVG、分享图、历史素材）
+│   └── img/                        # 原样发布的图片（狼标、历史素材）
 ├── src/
 │   ├── assets/                     # 由 Astro 构建时压缩的图片
 │   │   ├── avatars/                # 成员头像（构建为 WebP）
-│   │   └── brand/                  # 导航 Logo 与 favicon 源图
+│   │   └── brand/                  # 队标与网站图标源图
 │   ├── components/
-│   │   ├── SiteNav.astro           # 顶部导航
+│   │   ├── SiteNav.astro           # 页面导航
 │   │   └── team/
 │   │       ├── AchievementsSection.astro
 │   │       ├── DirectionsSection.astro
@@ -54,16 +55,22 @@ Git Page: https://covteam.github.io/Covteam/
 │   │       ├── MembersSection.astro
 │   │       ├── RecruitmentSection.astro
 │   │       ├── SectionHeading.astro
+│   │       ├── MoreButton.astro
+│   │       └── FooterSection.astro
 │   ├── data/
+│   │   ├── binaryWolf.ts           # 构建时将队标转换为数字
 │   │   ├── covteam.ts              # 数据统一导出入口
 │   │   ├── members.ts              # 现役与退役成员
-│   │   └── site.ts                 # 导航、方向、奖项与招新
+│   │   ├── records.ts              # 解析已有的年份、赛事和名次
+│   │   └── site.ts                 # 数字雨彩蛋、导航、方向、奖项与招新
 │   ├── layouts/
 │   │   └── Layout.astro            # 全局页面布局
-│   └── pages/
+│   ├── pages/
 │       └── index.astro             # 首页入口，负责组装各区块
+│   ├── scripts/                    # 数字雨、页内导航与列表交互
 │   ├── styles/
-│   │   └── team.css                # 首页视觉样式
+│   │   ├── team.css                # 通用排版与组件样式
+│   │   └── campus.css              # 晴空数雨
 │   └── types/
 │       └── content.ts              # 内容数据模型
 ├── astro.config.mjs
@@ -84,6 +91,18 @@ Git Page: https://covteam.github.io/Covteam/
   存放成员头像。构建时由 `astro:assets` + sharp 裁剪为 56px（含 2x）WebP，原图不会进入产物。
 - `public/img/`
   存放无需处理、原样发布的图片素材，页面通过 `/img/...` 路径直接引用。
+
+## 日间与夜间模式
+
+首次访问使用日间模式。导航栏右侧的月亮按钮切到夜间，太阳按钮切回日间。偏好保存在当前浏览器的 `covteam:theme` 中。存储不可用时，切换在当前页面有效。夜间配色在 `src/styles/campus.css` 中维护。
+
+## 数字雨
+
+要换首屏彩蛋，修改 [src/data/site.ts](src/data/site.ts) 中的 `rainFlag`，保存后运行 `pnpm build`。点击狼眼处的数字 2 可查看新内容。支持中文，当前队标可容纳 94 个 UTF-8 字节。这个值可以从网页的二进制数字中读出，适合放公开彩蛋。
+
+首屏用 Jersey 10 显示英文队名。构建时由 `src/data/binaryWolf.ts` 读取队标，将白色轮廓排成等宽的 0 和 1。二进制内容也是彩蛋的来源。替换队标后需检查轮廓和图中数字的位置。
+
+浏览器中的 `src/scripts/rain.ts` 复用这些数字，缓存各列后在 Canvas 中移动。用户可以暂停播放，系统设置为减少动态效果时以静态画面打开。主要内容和链接由 Astro 直接输出。
 
 ## 本地开发
 
@@ -123,14 +142,15 @@ pnpm astro -- --help
 
 ## 维护建议
 
+- 成员的 `grade` 填入学年份（如 `2025`），未知填 `null`。`bio` 只写简介，留空时不占行。方向填 `role`，配色在 `src/styles/team.css` 的 `.member-role` 下维护。
+- 比赛记录在 `src/data/site.ts` 的 `achievements` 中维护，每条包含四位年份。页面自动生成选项并默认选中最新年份。
 - 新增成员时把头像放入 `src/assets/avatars/`，并在 `src/data/members.ts` 的 `image` 字段填写文件名（如 `'Spiral.jpg'`，留空使用默认头像；文件名写错会导致构建失败）；奖项、方向与招新信息修改 `src/data/site.ts`
 - 调整首页结构时，优先在 `src/components/team/` 中拆分和维护
 - 如果后续要清理图片资源，建议统一 `public/img/` 中的命名风格
 
 ## 本地视觉优化与跨平台环境
 
-本次改造规格、变更记录和验收结果见 `docs/taste-redesign-spec.md`、
-`docs/CHANGELOG.md`、`docs/taste-redesign-validation.md`。
+2026 年 10 月版本的规格与验收记录保留在 `docs/taste-redesign-spec.md` 和 `docs/taste-redesign-validation.md`。
 
 macOS（zsh，先启用 fnm 环境）与 Windows（PowerShell，先执行
 `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression`）
@@ -145,8 +165,8 @@ pnpm dev
 ```
 
 构建与检查：`pnpm check`、`pnpm build`、`pnpm format:check`。
-页面路径为 `/Covteam/`，请使用终端打印的完整地址。
-当前项目无需 Python 运行环境；使用 Python 维护工具时通过 conda 管理。
+页面路径为 `/`，请使用终端打印的完整地址。
+当前项目无需 Python 运行环境；使用 Python 维护工具时通过 conda 或 uv 管理。
 
 修改应保留在本地功能分支。未经维护者明确允许，不得 push 到 remote；
 后续获得授权后再通过 PR 合并到 main。
