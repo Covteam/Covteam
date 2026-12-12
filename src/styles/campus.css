@@ -166,6 +166,11 @@
 	left: 50%;
 	transform: translateX(-50%);
 	width: max-content;
+	max-width: 100%;
+	max-height: 48%;
+	overflow: auto;
+	overflow-wrap: anywhere;
+	text-align: center;
 	-webkit-user-select: all;
 	user-select: all;
 	background: white;

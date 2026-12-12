@@ -5,6 +5,9 @@ import type {
 	SiteLink,
 } from '../types/content';
 
+// 首屏数字雨彩蛋。修改后重新构建，点击狼眼处的 2 查看。
+export const rainFlag = 'XHUCTF{w0lf_in_the_ra1n}';
+
 export const navigationLinks: SiteLink[] = [
 	{ href: '#top', label: '首页' },
 	{ href: '#directions', label: '研究方向' },

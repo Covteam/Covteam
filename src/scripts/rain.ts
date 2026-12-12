@@ -121,13 +121,12 @@ function enableDiscovery(wolf: HTMLElement, digits: string) {
 	if (!trigger || !message) return;
 	const toggle = (show: boolean) => {
 		if (show && !message.value) {
-			let text = '';
-			for (const byte of digits.match(/[01]{8}/g) ?? []) {
-				const char = String.fromCharCode(parseInt(byte, 2));
-				text += char;
-				if (char === '}') break;
+			// 狼形会循环填充，按原始字节数读取第一份完整消息。
+			const bytes = new Uint8Array(Number(message.dataset.bytes));
+			for (let i = 0; i < bytes.length; i++) {
+				bytes[i] = parseInt(digits.slice(i * 8, i * 8 + 8), 2);
 			}
-			message.value = text;
+			message.value = new TextDecoder().decode(bytes);
 		}
 		message.hidden = !show;
 		trigger.setAttribute('aria-expanded', String(show));

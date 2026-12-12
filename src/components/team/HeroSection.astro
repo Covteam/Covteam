@@ -4,8 +4,9 @@ import ArrowDown from '@lucide/astro/icons/arrow-down';
 import Pause from '@lucide/astro/icons/pause';
 import Play from '@lucide/astro/icons/play';
 import { binaryWolf } from '../../data/binaryWolf';
+import { rainFlag } from '../../data/covteam';
 
-const wolf = await binaryWolf();
+const wolf = await binaryWolf(rainFlag);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -35,7 +36,7 @@ const wolf = await binaryWolf();
 				aria-expanded="false"
 				hidden>2</button
 			>
-			<output id="discovery" hidden></output>
+			<output id="discovery" data-bytes={wolf.byteLength} hidden></output>
 		</div>
 	</div>
 	<button type="button" class="rain-control" aria-label="暂停数字雨" hidden>
