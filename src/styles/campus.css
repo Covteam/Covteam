@@ -1,19 +1,26 @@
 :root {
-	--display: 'Outfit Variable', sans-serif;
+	--display: 'Jersey 10', monospace;
 	--text-main: #122d4d;
 	--accent: #145bc7;
 	--radius: 999px;
 	--width: 1180px;
 	--gutter: clamp(24px, 7.6vw, 140px);
 }
-.brand {
-	font-size: 1.62rem;
-	font-weight: 670;
-	letter-spacing: -0.022em;
+.brand,
+.signature a {
+	font: 400 2.125rem/1 var(--display);
+	letter-spacing: 0;
 }
 .brand img {
 	width: 38px;
 	height: 38px;
+}
+.count,
+.event-year {
+	font: 400 1.375rem/1 var(--display);
+}
+.member-role {
+	font: 400 1rem/1 var(--display);
 }
 .site-nav {
 	box-shadow: 0 1px rgba(25, 72, 119, 0.07);
@@ -29,27 +36,170 @@
 	background: currentColor;
 }
 .hero {
-	display: grid;
-	align-items: center;
 	position: relative;
 	isolation: isolate;
-	background: #d5ebff;
-	min-height: clamp(464px, 39vw, 680px);
-	padding-block: 3vw 6.8vw;
+	overflow: clip;
+	background:
+		radial-gradient(
+			ellipse 32% 79% at 73% 51%,
+			#f2faff 2%,
+			rgb(223 244 255 / 45%) 50%,
+			transparent 88%
+		),
+		linear-gradient(
+			109deg,
+			#d5eaff,
+			#e2f3ff 24%,
+			#cbe7ff 54%,
+			#acd5ff 82%,
+			#8ec4ff
+		);
 }
-.campus {
+.hero-body {
+	display: grid;
+	grid-template-columns: 1fr 47%;
+	align-items: center;
+	min-height: clamp(464px, 39vw, 650px);
+}
+.rain {
 	position: absolute;
-	z-index: -1;
 	inset: 0;
+	z-index: -1;
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
-	object-position: 50% 56%;
+	pointer-events: none;
+	mask-image: linear-gradient(
+		90deg,
+		#0008,
+		#0001 12%,
+		#0001 35%,
+		#000b 53%,
+		#000 63%
+	);
+}
+.hero-copy {
+	position: relative;
+	z-index: 1;
+	padding-block: 46px max(46px, 5.35vw);
 }
 .hero h1 {
-	font: 660 clamp(5rem, 7.95vw, 8.2rem)/1 var(--display);
-	letter-spacing: -0.035em;
-	margin: 0 0 0.13em -0.05em;
+	font: 400 clamp(6rem, 11.3vw, 11.6rem)/0.78 var(--display);
+	letter-spacing: -0.005em;
+	text-shadow:
+		0 0.025em 0 white,
+		0 0.058em 0 #a9cef1;
+	margin: 0 0 0.11em 0;
+}
+.rain-wolf {
+	position: relative;
+	container-type: inline-size;
+	width: min(100%, clamp(380px, 35vw, 555px));
+	aspect-ratio: 1;
+	justify-self: center;
+}
+.rain-wolf::before {
+	content: '';
+	position: absolute;
+	inset: -12%;
+	pointer-events: none;
+	background: radial-gradient(
+		closest-side,
+		#edf8ffeb 12%,
+		#e5f4ffc7 54%,
+		transparent 98%
+	);
+}
+.rain-wolf pre {
+	position: absolute;
+	margin: 0;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font:
+		700 calc(100cqw / var(--cols) / 0.6) / calc(100cqw / var(--rows))
+			'Courier New',
+		monospace;
+	color: transparent;
+	background: linear-gradient(
+		150deg,
+		#063989 8%,
+		#1153bf 42%,
+		#1774dc 60%,
+		#072d7c 94%
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	white-space: pre;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+	user-select: none;
+	pointer-events: none;
+}
+/* Jersey 10 的等宽数字占 525 个字体单位，空格占 300，em 为 1400。 */
+.rain-wolf.has-pixels pre {
+	font-family: var(--display);
+	font-size: calc(100cqw / var(--cols) / 0.375);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	word-spacing: 0.160714em;
+}
+.odd-bit {
+	position: absolute;
+	left: 61%;
+	top: 32.6%;
+	transform: translate(-50%, -50%);
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	color: #b94503;
+	font: 400 clamp(1.25rem, 6.6cqw, 2.3rem)/1 var(--display);
+	text-shadow:
+		0 0 5px #fff,
+		0 0 9px #fff;
+}
+.odd-bit:hover,
+.odd-bit:focus-visible,
+.odd-bit[aria-expanded='true'] {
+	color: #bd4305;
+	transform: translate(-50%, -50%) scale(1.33);
+}
+#discovery {
+	position: absolute;
+	bottom: 7%;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	-webkit-user-select: all;
+	user-select: all;
+	background: white;
+	color: var(--accent);
+	font: 400 clamp(1.125rem, 6.6cqw, 2rem)/1.1 var(--display);
+	padding: 8px 14px;
+	box-shadow: 0 4px #90baf0;
+	border: 2px solid currentColor;
+}
+.rain-control {
+	position: absolute;
+	right: clamp(10px, 2.2vw, 40px);
+	bottom: clamp(10px, 1.6vw, 24px);
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	width: 42px;
+	height: 42px;
+	background: #ffffffa6;
+	color: #1d569a;
+}
+.rain-control svg {
+	fill: currentColor;
+}
+.rain-control:hover,
+.rain-control:focus-visible {
+	background: white;
+}
+.rain-control:not(.paused) .play-icon,
+.rain-control.paused .pause-icon {
+	display: none;
 }
 .team-name {
 	font-weight: 620;
@@ -111,21 +261,12 @@
 #directions .section-heading {
 	margin-bottom: clamp(24px, 2.4vw, 36px);
 }
-@media (min-width: 1800px) {
-	.campus {
-		object-position: 50% 75%;
-	}
-}
 @media (max-width: 1023px) {
 	:root {
 		--gutter: 5vw;
 	}
-	.hero {
-		min-height: 450px;
-		padding-block: 40px 88px;
-	}
-	.campus {
-		object-position: 46% center;
+	.hero-body {
+		min-height: 440px;
 	}
 	.intro {
 		max-width: min(22em, 41vw);
@@ -137,7 +278,7 @@
 		--gutter: clamp(20px, 5.5vw, 32px);
 	}
 	.brand {
-		font-size: 1.35rem;
+		font-size: 1.85rem;
 	}
 	.brand img {
 		width: 32px;
@@ -147,23 +288,26 @@
 		display: none;
 	}
 	.hero {
-		display: flex;
-		flex-direction: column;
-		min-height: auto;
-		padding: 44px 0 0;
-		background: #d7ecff;
+		background:
+			radial-gradient(ellipse 54% 28% at 50% 76%, #f2faff, transparent),
+			linear-gradient(174deg, #e5f4ff, #d9edff 44%, #a9d6ff);
 		text-align: center;
 	}
-	.campus {
-		position: relative;
-		order: 2;
-		height: clamp(193px, 52vw, 320px);
-		object-position: 78% 50%;
-		margin-top: 0;
-		mask-image: linear-gradient(transparent, #000 20%);
+	.hero-body {
+		display: flex;
+		flex-direction: column;
+	}
+	.rain {
+		mask-image: linear-gradient(#0002, #0001 26%, #0002 48%, #000 66%);
+	}
+	.rain-wolf {
+		width: clamp(226px, 63vw, 310px);
+	}
+	.hero-copy {
+		padding: 40px 0 0;
 	}
 	.hero h1 {
-		font-size: clamp(3.875rem, 16.8vw, 5.5rem);
+		font-size: clamp(5.15rem, 22.9vw, 7rem);
 	}
 	.team-name {
 		font-size: clamp(1rem, 4.75vw, 1.35rem);
@@ -188,6 +332,20 @@
 	}
 	.directions {
 		gap: 28px;
+	}
+	.event-year {
+		font-size: 1.16rem;
+	}
+}
+@media print {
+	.rain,
+	.rain-control,
+	.rain-wolf {
+		display: none;
+	}
+	.hero-body {
+		display: block;
+		min-height: 0;
 	}
 }
 @media (max-width: 570px) {

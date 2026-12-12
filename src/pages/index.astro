@@ -7,8 +7,7 @@ import AchievementsSection from '../components/team/AchievementsSection.astro';
 import MembersSection from '../components/team/MembersSection.astro';
 import RecruitmentSection from '../components/team/RecruitmentSection.astro';
 import FooterSection from '../components/team/FooterSection.astro';
-import '@fontsource-variable/outfit';
-import heroImage from '../assets/hero/campus.webp';
+import '@fontsource/jersey-10/latin-400.css';
 import '../styles/team.css';
 import '../styles/campus.css';
 import {
@@ -22,12 +21,11 @@ import {
 
 <Layout
 	themeColor="#ffffff"
-	socialImage={heroImage.src}
 	description="西华大学网络安全兴趣小组 Covteam 成立于 2005 年。了解我们的研究方向、CTF 比赛成绩、团队成员和招新安排。"
 >
 	<SiteNav />
 	<main id="top" tabindex="-1">
-		<HeroSection image={heroImage} />
+		<HeroSection />
 		<DirectionsSection items={directions} />
 		<AchievementsSection items={achievements} />
 		<MembersSection id="member" title="现役成员" items={activeMembers} />

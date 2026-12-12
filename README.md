@@ -2,7 +2,7 @@
 
 站点地址由 `astro.config.mjs` 管理，当前基路径为 `/`。
 
-当前方案为「晴空校园」。首页重构见 [规格与验收范围](docs/home-redesign-spec.md) 和 [更新记录](docs/CHANGELOG.md)。
+当前方案为「晴空数雨」。首页重构见 [规格与验收范围](docs/home-redesign-spec.md) 和 [更新记录](docs/CHANGELOG.md)。
 
 ## 团队介绍
 
@@ -45,8 +45,7 @@
 ├── src/
 │   ├── assets/                     # 由 Astro 构建时压缩的图片
 │   │   ├── avatars/                # 成员头像（构建为 WebP）
-│   │   ├── brand/                  # 网站图标源图
-│   │   └── hero/                   # 首页插画
+│   │   └── brand/                  # 队标与网站图标源图
 │   ├── components/
 │   │   ├── SiteNav.astro           # 页面导航
 │   │   └── team/
@@ -59,6 +58,7 @@
 │   │       ├── MoreButton.astro
 │   │       └── FooterSection.astro
 │   ├── data/
+│   │   ├── binaryWolf.ts           # 构建时将队标转换为数字
 │   │   ├── covteam.ts              # 数据统一导出入口
 │   │   ├── members.ts              # 现役与退役成员
 │   │   ├── records.ts              # 解析已有的年份、赛事和名次
@@ -67,10 +67,10 @@
 │   │   └── Layout.astro            # 全局页面布局
 │   ├── pages/
 │       └── index.astro             # 首页入口，负责组装各区块
-│   ├── scripts/                    # 页内导航与列表交互
+│   ├── scripts/                    # 数字雨、页内导航与列表交互
 │   ├── styles/
 │   │   ├── team.css                # 通用排版与组件样式
-│   │   └── campus.css              # 晴空校园
+│   │   └── campus.css              # 晴空数雨
 │   └── types/
 │       └── content.ts              # 内容数据模型
 ├── astro.config.mjs
@@ -91,6 +91,12 @@
   存放成员头像。构建时由 `astro:assets` + sharp 裁剪为 56px（含 2x）WebP，原图不会进入产物。
 - `public/img/`
   存放无需处理、原样发布的图片素材，页面通过 `/img/...` 路径直接引用。
+
+## 数字雨
+
+首屏用 Jersey 10 显示英文队名。构建时由 `src/data/binaryWolf.ts` 读取队标，将白色轮廓排成等宽的 0 和 1。二进制内容也是彩蛋的来源。替换队标后需检查轮廓和图中数字的位置。
+
+浏览器中的 `src/scripts/rain.ts` 复用这些数字，缓存各列后在 Canvas 中移动。用户可以暂停播放，系统设置为减少动态效果时以静态画面打开。主要内容和链接由 Astro 直接输出。
 
 ## 本地开发
 
