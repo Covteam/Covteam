@@ -1,5 +1,7 @@
 ---
 import Menu from '@lucide/astro/icons/menu';
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
 import X from '@lucide/astro/icons/x';
 import { navigationLinks } from '../data/site';
 ---
@@ -30,8 +32,13 @@ import { navigationLinks } from '../data/site';
 		<nav id="site-menu" aria-label="主导航">
 			{navigationLinks.map((link) => <a href={link.href}>{link.label}</a>)}
 		</nav>
+		<button type="button" class="theme-toggle" hidden>
+			<Moon size={20} class="moon" aria-hidden="true" />
+			<Sun size={20} class="sun" aria-hidden="true" />
+		</button>
 	</div>
 </header>
 <script>
 	import '../scripts/navigation';
+	import '../scripts/theme';
 </script>

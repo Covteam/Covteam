@@ -32,6 +32,16 @@ const socialImageUrl = new URL(socialImage, Astro.site ?? Astro.url);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script is:inline>
+			// 先恢复上次选择，避免夜间模式刷新时闪出白底。
+			try {
+				if (localStorage.getItem('covteam:theme') === 'dark') {
+					document.documentElement.dataset.theme = 'dark';
+				}
+			} catch {
+				// 禁用存储时使用日间模式。
+			}
+		</script>
 		<link
 			rel="icon"
 			type="image/svg+xml"
@@ -110,6 +120,7 @@ const socialImageUrl = new URL(socialImage, Astro.site ?? Astro.url);
 <style is:global>
 	:root {
 		color-scheme: light;
+		background: var(--page-bg);
 	}
 
 	html,
@@ -144,7 +155,7 @@ const socialImageUrl = new URL(socialImage, Astro.site ?? Astro.url);
 		padding: 10px 14px;
 		border-radius: var(--radius);
 		background: var(--accent);
-		color: white;
+		color: var(--on-accent);
 		font-weight: 700;
 		text-decoration: none;
 		transform: translateY(-160%);

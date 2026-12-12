@@ -173,7 +173,7 @@
 	text-align: center;
 	-webkit-user-select: all;
 	user-select: all;
-	background: white;
+	background: var(--page-bg);
 	color: var(--accent);
 	font: 400 clamp(1.125rem, 6.6cqw, 2rem)/1.1 var(--display);
 	padding: 8px 14px;
@@ -197,7 +197,7 @@
 }
 .rain-control:hover,
 .rain-control:focus-visible {
-	background: white;
+	background: var(--page-bg);
 }
 .rain-control:not(.paused) .play-icon,
 .rain-control.paused .pause-icon {
@@ -357,5 +357,92 @@
 	}
 	.directions h3 {
 		font-size: 1.08rem;
+	}
+}
+
+/* 夜间使用同一份数字流和队标，打印沿用日间配色。 */
+@media screen {
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--page-bg: #101a2a;
+		--text-main: #edf4ff;
+		--text-muted: #b0c1d8;
+		--accent: #8cc3ff;
+		--on-accent: #0c2544;
+		--accent-hover: #b1d8ff;
+		--soft: #192941;
+		--line: #2c3d55;
+		--pwn: #ff91a5;
+		--re: #c2a6ff;
+		--misc: #71dace;
+		--crypto: #ffca81;
+		--mobile: #fda4e1;
+		--network: #7cdaff;
+	}
+	[data-theme='dark'] .site-nav {
+		box-shadow: 0 1px #aecafa1a;
+	}
+	[data-theme='dark'] .brand img {
+		filter: invert(1);
+	}
+	[data-theme='dark'] .theme-toggle {
+		color: #ffd18a;
+	}
+	[data-theme='dark'] .hero {
+		background:
+			radial-gradient(ellipse 36% 92% at 72% 54%, #244977, transparent 94%),
+			linear-gradient(112deg, #13223b, #172f52 54%, #263e70 83%, #2f406a);
+	}
+	[data-theme='dark'] .hero h1 {
+		text-shadow:
+			0 0.025em 0 #345684,
+			0 0.058em 0 #0e1e37;
+	}
+	[data-theme='dark'] .intro {
+		color: #c0d5ef;
+	}
+	[data-theme='dark'] .rain {
+		opacity: 0.32;
+		mix-blend-mode: screen;
+	}
+	[data-theme='dark'] .rain-wolf::before {
+		background: radial-gradient(
+			closest-side,
+			#152c50eb 12%,
+			#1b365fcc 52%,
+			transparent 98%
+		);
+	}
+	[data-theme='dark'] .rain-wolf pre {
+		background-image: linear-gradient(
+			150deg,
+			#eefaff 8%,
+			#96daff 42%,
+			#7ab6ff 64%,
+			#c3d1ff 94%
+		);
+	}
+	[data-theme='dark'] .odd-bit {
+		color: #ffb066;
+		text-shadow:
+			0 0 5px #10233f,
+			0 0 12px #ffae5a66;
+	}
+	[data-theme='dark'] #discovery {
+		box-shadow: 0 4px #385888;
+	}
+	[data-theme='dark'] .rain-control {
+		color: var(--text-main);
+		background: #102441b3;
+	}
+	[data-theme='dark'] .rain-control:is(:hover, :focus-visible) {
+		background: var(--page-bg);
+	}
+}
+@media screen and (max-width: 767px) {
+	[data-theme='dark'] .hero {
+		background:
+			radial-gradient(ellipse 66% 36% at 50% 76%, #234a7e, transparent),
+			linear-gradient(174deg, #14243e, #182f50 44%, #273d6b);
 	}
 }

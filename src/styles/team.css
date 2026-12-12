@@ -3,8 +3,16 @@
 	--text-main: #172c4c;
 	--text-muted: #53647b;
 	--accent: #185ac1;
+	--on-accent: #fff;
+	--accent-hover: color-mix(in srgb, var(--accent) 84%, #000);
 	--soft: #f1f7ff;
 	--line: #dfe7f1;
+	--pwn: #b43350;
+	--re: #7041bc;
+	--misc: #007068;
+	--crypto: #965200;
+	--mobile: #a33487;
+	--network: #036683;
 	--radius: 10px;
 	--width: 1160px;
 	--gutter: clamp(24px, 6vw, 94px);
@@ -16,7 +24,7 @@
 }
 ::selection {
 	background: var(--accent);
-	color: white;
+	color: var(--on-accent);
 }
 body {
 	line-height: 1.65;
@@ -110,11 +118,11 @@ footer {
 }
 .action {
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 .action:hover {
-	color: white;
-	background: color-mix(in srgb, var(--accent) 84%, #000);
+	color: var(--on-accent);
+	background: var(--accent-hover);
 	transform: translateY(-2px);
 }
 .action:active {
@@ -140,6 +148,7 @@ footer {
 	gap: 12px;
 }
 .brand {
+	margin-inline-end: auto;
 	gap: 9px;
 	min-height: 44px;
 	line-height: 1;
@@ -170,6 +179,27 @@ footer {
 }
 .nav-toggle[aria-expanded='true'] .menu-open,
 .nav-toggle[aria-expanded='false'] .menu-close {
+	display: none;
+}
+.theme-toggle {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	flex: none;
+	margin-inline-start: clamp(6px, 1vw, 14px);
+	border-radius: 50%;
+	background: var(--soft);
+	color: var(--accent);
+}
+.theme-toggle:hover {
+	background: color-mix(in srgb, var(--accent) 14%, var(--page-bg));
+}
+.theme-toggle:active {
+	transform: scale(0.94);
+}
+:root:not([data-theme='dark']) .theme-toggle .sun,
+:root[data-theme='dark'] .theme-toggle .moon {
 	display: none;
 }
 .section {
@@ -351,7 +381,7 @@ details[open] svg {
 }
 .member-role {
 	color: var(--text-muted);
-	background: color-mix(in srgb, currentColor 9%, white);
+	background: color-mix(in srgb, currentColor 9%, var(--page-bg));
 	padding: 2px 6px;
 	border-radius: 4px;
 	font: 400 1.1875rem/1 var(--display);
@@ -362,22 +392,22 @@ details[open] svg {
 	color: var(--accent);
 }
 .member-role[data-role='PWN' i] {
-	color: #b43350;
+	color: var(--pwn);
 }
 .member-role[data-role='RE' i] {
-	color: #7041bc;
+	color: var(--re);
 }
 .member-role[data-role='MISC' i] {
-	color: #007068;
+	color: var(--misc);
 }
 .member-role[data-role='CRYPTO' i] {
-	color: #965200;
+	color: var(--crypto);
 }
 .member-role[data-role='MOBILE' i] {
-	color: #a33487;
+	color: var(--mobile);
 }
 .member-role[data-role='网络'] {
-	color: #036683;
+	color: var(--network);
 }
 .member-role:is([data-role='成员'], [data-role='网络']) {
 	font:
@@ -521,6 +551,9 @@ summary::-webkit-details-marker {
 		position: absolute;
 		inset: 100% 0 auto;
 		padding-inline: var(--gutter);
+	}
+	.theme-toggle {
+		margin-inline-start: 12px;
 	}
 	.site-nav:has(.nav-toggle[hidden]) {
 		position: relative;
