@@ -6,35 +6,31 @@ import type {
 } from '../types/content';
 
 export const navigationLinks: SiteLink[] = [
-	{ href: '#top', label: '团队主页' },
+	{ href: '#top', label: '首页' },
 	{ href: '#directions', label: '研究方向' },
-	{ href: '#honor', label: '历史得奖' },
+	{ href: '#honor', label: '比赛成绩' },
 	{ href: '#member', label: '现役成员' },
-	{ href: '#lookfor', label: '招新招募' },
 	{ href: '#retired', label: '退役成员' },
+	{ href: '#lookfor', label: '加入我们' },
 ];
 
 // 实验室方向
 export const directions: DirectionItem[] = [
 	{
 		title: '网络安全',
-		description:
-			'通过掌握的网络安全知识，模拟黑客攻击对企业进行渗透测试并撰写测试报告，提供漏洞解决方案。',
+		description: '在授权环境里测试网站安全，写测试报告，提出修复建议。',
 	},
 	{
 		title: '内核安全',
-		description:
-			'主要围绕逆向方向，学习汇编语言以及 Windows、Linux、Android、iOS 等平台的逆向知识。',
+		description: '从汇编语言学起，练习分析桌面端和移动端的二进制程序。',
 	},
 	{
 		title: '网络与服务器',
-		description:
-			'熟悉掌握计算机网络各层重要协议以及服务器相关知识，具备基础设施理解能力。',
+		description: '学习网络协议，搭建和维护服务器，排查网络故障。',
 	},
 	{
 		title: '网站开发',
-		description:
-			'覆盖现代 Web 栈与浏览器生态，能够构建兼具实用性与专业性的动态网站与服务。',
+		description: '研究浏览器的工作原理，动手写网页、做接口、搭建网站。',
 	},
 ];
 
@@ -123,5 +119,5 @@ export const recruitment: RecruitmentData = {
 		'拥有独立的技术博客',
 		'肯于钻研',
 	],
-	news: ['招新一般定在上半学期和下半学期的期中', '具体时间请关注招新群'],
+	news: ['通常在每学期期中招新，具体时间以招新群通知为准。'],
 };

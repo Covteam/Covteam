@@ -29,8 +29,3 @@ export interface Member {
 	link?: string;
 	bio: string;
 }
-
-export interface StatItem {
-	label: string;
-	value: string;
-}

@@ -37,6 +37,8 @@ progressiveSections.forEach((section) => {
 	setExpanded(false);
 
 	toggle.addEventListener('click', () => {
-		setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+		const expanding = toggle.getAttribute('aria-expanded') !== 'true';
+		setExpanded(expanding);
+		if (!expanding) toggle.scrollIntoView({ block: 'nearest' });
 	});
 });

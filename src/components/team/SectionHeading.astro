@@ -1,15 +1,12 @@
 ---
 interface Props {
-	kicker: string;
 	title: string;
-	description: string;
+	count?: number;
 }
-
-const { kicker, title, description } = Astro.props;
+const { title, count } = Astro.props;
 ---
 
 <div class="section-heading">
-	<p class="section-kicker">{kicker}</p>
-	<h2>{title}</h2>
-	<p>{description}</p>
+	<h2>{title}{count !== undefined && <span class="count">{count}</span>}</h2>
+	<slot />
 </div>

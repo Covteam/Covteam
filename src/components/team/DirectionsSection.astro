@@ -1,42 +1,37 @@
 ---
+import CodeXml from '@lucide/astro/icons/code-xml';
+import Cpu from '@lucide/astro/icons/cpu';
+import Server from '@lucide/astro/icons/server';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
 import SectionHeading from './SectionHeading.astro';
 import type { DirectionItem } from '../../types/content';
+
 interface Props {
 	items: DirectionItem[];
 }
 const { items } = Astro.props;
-const labels = [
-	'Web security',
-	'Reverse engineering',
-	'Networks & servers',
-	'Web development',
-];
+const icons: Record<string, typeof CodeXml> = {
+	网络安全: ShieldCheck,
+	内核安全: Cpu,
+	网络与服务器: Server,
+	网站开发: CodeXml,
+};
 ---
 
-<section class="section" id="directions">
-	<SectionHeading
-		kicker="01 / Directions"
-		title="从兴趣出发，往深处走。"
-		description="四个方向，同一个实验室。你可以从熟悉的领域开始，也可以和队友一起探索新的问题。"
-	/>
-	<div class="direction-list">
+<section class="wrap section" id="directions">
+	<SectionHeading title="研究方向" />
+	<div class="directions">
 		{
-			items.map((item, index) => (
-				<article class="direction-row">
-					<>
-						<span class="direction-index" aria-hidden="true">
-							{String(index + 1).padStart(2, '0')}
-						</span>
-						<div class="direction-title">
-							<>
-								<h3>{item.title}</h3>
-								<span>{labels[index]}</span>
-							</>
-						</div>
+			items.map((item) => {
+				const Icon = icons[item.title] ?? CodeXml;
+				return (
+					<article>
+						<Icon size={30} stroke-width={1.7} />
+						<h3>{item.title}</h3>
 						<p>{item.description}</p>
-					</>
-				</article>
-			))
+					</article>
+				);
+			})
 		}
 	</div>
 </section>

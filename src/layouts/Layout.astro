@@ -1,8 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
-import logo from '../assets/brand/covteam-logo.png';
+import logo from '../assets/brand/Covteam_logo.svg';
 
-const favicon = await getImage({ src: logo, width: 64, format: 'png' });
 const appleTouchIcon = await getImage({
 	src: logo,
 	width: 180,
@@ -11,20 +10,21 @@ const appleTouchIcon = await getImage({
 interface Props {
 	title?: string;
 	description?: string;
+	themeColor?: string;
+	socialImage?: string;
 }
 
 const {
-	title = 'Covteam 网络安全实验室',
+	title = 'Covteam · 西华大学网络安全兴趣小组',
+	themeColor = '#ffffff',
+	socialImage = appleTouchIcon.src,
 	description = 'Covteam 团队主页，展示实验室方向、成绩、成员与招新信息。',
 } = Astro.props;
 
 const canonicalUrl = Astro.site
 	? new URL(Astro.url.pathname, Astro.site)
 	: Astro.url;
-const socialImageUrl = new URL(
-	`${import.meta.env.BASE_URL}img/Covteam-hack.jpg`,
-	Astro.site ?? Astro.url,
-);
+const socialImageUrl = new URL(socialImage, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
@@ -32,12 +32,16 @@ const socialImageUrl = new URL(
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/png" href={favicon.src} />
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href={`${import.meta.env.BASE_URL}img/Covteam_logo.svg`}
+		/>
 		<link rel="apple-touch-icon" href={appleTouchIcon.src} />
 		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#111715" />
+		<meta name="theme-color" content={themeColor} />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="zh_CN" />
 		<meta property="og:title" content={title} />
@@ -105,7 +109,7 @@ const socialImageUrl = new URL(
 
 <style is:global>
 	:root {
-		color-scheme: dark;
+		color-scheme: light;
 	}
 
 	html,
@@ -140,7 +144,7 @@ const socialImageUrl = new URL(
 		padding: 10px 14px;
 		border-radius: var(--radius);
 		background: var(--accent);
-		color: var(--page-bg);
+		color: white;
 		font-weight: 700;
 		text-decoration: none;
 		transform: translateY(-160%);

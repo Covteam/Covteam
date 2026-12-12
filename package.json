@@ -17,6 +17,7 @@
 		"format:check": "prettier --check ."
 	},
 	"dependencies": {
+		"@lucide/astro": "1.91.0",
 		"astro": "^6.0.8",
 		"sharp": "^0.34.5"
 	},

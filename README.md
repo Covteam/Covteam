@@ -1,6 +1,8 @@
 # 西华大学Covteam战队主页
 
-Git Page: https://covteam.github.io/Covteam/
+站点地址由 `astro.config.mjs` 管理，当前基路径为 `/`。
+
+首页重构见 [规格与验收范围](docs/home-redesign-spec.md) 和 [更新记录](docs/CHANGELOG.md)。
 
 ## 团队介绍
 
@@ -40,11 +42,12 @@ Git Page: https://covteam.github.io/Covteam/
 ├── public/
 │   ├── favicon.ico
 │   ├── favicon.svg
-│   └── img/                        # 原样发布的图片（Hero SVG、分享图、历史素材）
+│   └── img/                        # 原样发布的图片（狼标、历史素材）
 ├── src/
 │   ├── assets/                     # 由 Astro 构建时压缩的图片
 │   │   ├── avatars/                # 成员头像（构建为 WebP）
-│   │   └── brand/                  # 导航 Logo 与 favicon 源图
+│   │   ├── brand/                  # 网站图标源图
+│   │   └── hero/                   # 首页插画
 │   ├── components/
 │   │   ├── SiteNav.astro           # 顶部导航
 │   │   └── team/
@@ -54,13 +57,16 @@ Git Page: https://covteam.github.io/Covteam/
 │   │       ├── MembersSection.astro
 │   │       ├── RecruitmentSection.astro
 │   │       ├── SectionHeading.astro
+│   │       ├── MoreButton.astro
+│   │       └── FooterSection.astro
 │   ├── data/
 │   │   ├── covteam.ts              # 数据统一导出入口
 │   │   ├── members.ts              # 现役与退役成员
+│   │   ├── records.ts              # 解析已有的年份、赛事和名次
 │   │   └── site.ts                 # 导航、方向、奖项与招新
 │   ├── layouts/
 │   │   └── Layout.astro            # 全局页面布局
-│   └── pages/
+│   ├── pages/
 │       └── index.astro             # 首页入口，负责组装各区块
 │   ├── styles/
 │   │   └── team.css                # 首页视觉样式
@@ -129,8 +135,7 @@ pnpm astro -- --help
 
 ## 本地视觉优化与跨平台环境
 
-本次改造规格、变更记录和验收结果见 `docs/taste-redesign-spec.md`、
-`docs/CHANGELOG.md`、`docs/taste-redesign-validation.md`。
+2026 年 10 月版本的规格与验收记录保留在 `docs/taste-redesign-spec.md` 和 `docs/taste-redesign-validation.md`。
 
 macOS（zsh，先启用 fnm 环境）与 Windows（PowerShell，先执行
 `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression`）
@@ -145,7 +150,7 @@ pnpm dev
 ```
 
 构建与检查：`pnpm check`、`pnpm build`、`pnpm format:check`。
-页面路径为 `/Covteam/`，请使用终端打印的完整地址。
+页面路径为 `/`，请使用终端打印的完整地址。
 当前项目无需 Python 运行环境；使用 Python 维护工具时通过 conda 管理。
 
 修改应保留在本地功能分支。未经维护者明确允许，不得 push 到 remote；

@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@lucide/astro':
+        specifier: 1.91.0
+        version: 1.91.0(astro@6.0.8(rollup@4.60.0)(typescript@5.9.3)(yaml@2.9.0))
       astro:
         specifier: ^6.0.8
         version: 6.0.8(rollup@4.60.0)(typescript@5.9.3)(yaml@2.9.0)
@@ -433,6 +436,11 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
+
+  '@lucide/astro@1.91.0':
+    resolution: {integrity: sha512-tF+WT5zzxNi6xDiSdyl4c4I3NvQpGH6XL3VhNmZsnXTnbmSYeRVy5qhXDgtGn3bHFwf2IY4tvrx3TmRd7Yg7oA==}
+    peerDependencies:
+      astro: ^4 || ^5 || ^6 || ^7
 
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
@@ -2089,6 +2097,10 @@ snapshots:
     optional: true
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
+
+  '@lucide/astro@1.91.0(astro@6.0.8(rollup@4.60.0)(typescript@5.9.3)(yaml@2.9.0))':
+    dependencies:
+      astro: 6.0.8(rollup@4.60.0)(typescript@5.9.3)(yaml@2.9.0)
 
   '@oslojs/encoding@1.1.0': {}
 

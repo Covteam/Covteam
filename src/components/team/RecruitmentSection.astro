@@ -1,52 +1,43 @@
 ---
-import SectionHeading from './SectionHeading.astro';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Mail from '@lucide/astro/icons/mail';
 import type { RecruitmentData } from '../../types/content';
 interface Props {
 	recruitment: RecruitmentData;
 }
 const { recruitment } = Astro.props;
+const topics = [
+	{ title: '实验室日常', items: recruitment.features },
+	{ title: '可以学到什么？', items: recruitment.gains },
+	{ title: '对新成员有哪些期望？', items: recruitment.hopes },
+];
 ---
 
-<section class="section recruitment-section" id="lookfor">
-	<SectionHeading
-		kicker="04 / Join the team"
-		title="下一道题，一起解。"
-		description="招新面向西华大学全校同学。如果你喜欢计算机、愿意钻研问题，欢迎来认识我们。"
-	/>
-	<div class="section-content">
-		<div class="recruitment-contact" aria-label="招新联系方式">
-			<div>
-				<p class="recruitment-contact-kicker">从一次交流开始</p><h3>
-					说说你感兴趣的方向。
-				</h3><p>
-					招新时间以群内通知为准。还没加入招新群？可以先通过邮件联系我们。
-				</p>
-			</div>
-			<a class="button primary" href="mailto:covteam@yeah.net"
-				>covteam@yeah.net <span aria-hidden="true">↗</span></a
+<section class="recruitment" id="lookfor">
+	<div class="wrap join-inner">
+		<div>
+			<h2>加入我们</h2>
+			<p>面向西华大学全校同学。{recruitment.news.join('')}</p>
+			<a class="action" href="mailto:covteam@yeah.net"
+				><Mail size={18} />covteam@yeah.net</a
 			>
 		</div>
-		<div class="recruitment-grid">
-			<article class="info-card">
-				<h3>在这里学习</h3><ul>
-					{recruitment.features.map((item) => <li>{item}</li>)}
-				</ul>
-			</article>
-			<article class="info-card">
-				<h3>把兴趣变成技能</h3><ul>
-					{recruitment.gains.map((item) => <li>{item}</li>)}
-				</ul>
-			</article>
-			<article class="info-card">
-				<h3>我们期待这样的你</h3><ul>
-					{recruitment.hopes.map((item) => <li>{item}</li>)}
-				</ul>
-			</article>
-			<aside class="recruitment-news">
-				<h3>什么时候招新？</h3><ul>
-					{recruitment.news.map((item) => <li>{item}</li>)}
-				</ul>
-			</aside>
+		<div class="topics">
+			{
+				topics.map((topic) => (
+					<details>
+						<summary>
+							{topic.title}
+							<ChevronDown size={19} />
+						</summary>
+						<ul>
+							{topic.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</details>
+				))
+			}
 		</div>
 	</div>
 </section>
