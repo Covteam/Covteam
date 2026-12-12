@@ -2,7 +2,7 @@
 
 站点地址由 `astro.config.mjs` 管理，当前基路径为 `/`。
 
-首页重构见 [规格与验收范围](docs/home-redesign-spec.md) 和 [更新记录](docs/CHANGELOG.md)。
+当前方案为「晴空校园」。首页重构见 [规格与验收范围](docs/home-redesign-spec.md) 和 [更新记录](docs/CHANGELOG.md)。
 
 ## 团队介绍
 
@@ -41,7 +41,6 @@
 /
 ├── public/
 │   ├── favicon.ico
-│   ├── favicon.svg
 │   └── img/                        # 原样发布的图片（狼标、历史素材）
 ├── src/
 │   ├── assets/                     # 由 Astro 构建时压缩的图片
@@ -49,7 +48,7 @@
 │   │   ├── brand/                  # 网站图标源图
 │   │   └── hero/                   # 首页插画
 │   ├── components/
-│   │   ├── SiteNav.astro           # 顶部导航
+│   │   ├── SiteNav.astro           # 页面导航
 │   │   └── team/
 │   │       ├── AchievementsSection.astro
 │   │       ├── DirectionsSection.astro
@@ -68,8 +67,10 @@
 │   │   └── Layout.astro            # 全局页面布局
 │   ├── pages/
 │       └── index.astro             # 首页入口，负责组装各区块
+│   ├── scripts/                    # 页内导航与列表交互
 │   ├── styles/
-│   │   └── team.css                # 首页视觉样式
+│   │   ├── team.css                # 通用排版与组件样式
+│   │   └── campus.css              # 晴空校园
 │   └── types/
 │       └── content.ts              # 内容数据模型
 ├── astro.config.mjs
@@ -151,7 +152,7 @@ pnpm dev
 
 构建与检查：`pnpm check`、`pnpm build`、`pnpm format:check`。
 页面路径为 `/`，请使用终端打印的完整地址。
-当前项目无需 Python 运行环境；使用 Python 维护工具时通过 conda 管理。
+当前项目无需 Python 运行环境；使用 Python 维护工具时通过 conda 或 uv 管理。
 
 修改应保留在本地功能分支。未经维护者明确允许，不得 push 到 remote；
 后续获得授权后再通过 PR 合并到 main。

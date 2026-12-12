@@ -1,10 +1,42 @@
+---
+import { getImage } from 'astro:assets';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+
+interface Props {
+	image: ImageMetadata;
+}
+const { image } = Astro.props;
+const small = await getImage({
+	src: image,
+	width: 1040,
+	format: 'webp',
+	quality: 85,
+});
+---
+
 <section class="hero" aria-labelledby="hero-title">
+	<img
+		class="campus"
+		src={image.src}
+		srcset={`${small.src} 1040w, ${image.src} ${image.width}w`}
+		sizes="(max-width: 767px) 144vw, 100vw"
+		width={image.width}
+		height={image.height}
+		fetchpriority="high"
+		alt=""
+	/>
 	<div class="wrap hero-copy">
 		<h1 id="hero-title">Covteam</h1>
-		<p>西华大学网络安全兴趣小组</p>
-		<p>
-			2005 年成立于西华大学网络安全实验室。我们一起打 CTF、写代码、做技术分享。
+		<p class="team-name">西华大学网络安全兴趣小组</p>
+		<p class="intro">
+			<span>从 2005 年起，我们在网络安全实验室</span><span
+				>一起写代码、打 CTF、分享解题思路。</span
+			>
 		</p>
-		<a class="action" href="#lookfor">加入我们</a>
+		<div class="hero-actions">
+			<a class="action" href="#lookfor">加入我们<ArrowRight size={18} /></a>
+			<a href="#member">认识队员<ArrowDown size={17} /></a>
+		</div>
 	</div>
 </section>

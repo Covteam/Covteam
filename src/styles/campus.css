@@ -1,0 +1,201 @@
+:root {
+	--display: 'Outfit Variable', sans-serif;
+	--text-main: #122d4d;
+	--accent: #145bc7;
+	--radius: 999px;
+	--width: 1180px;
+	--gutter: clamp(24px, 7.6vw, 140px);
+}
+.brand {
+	font-size: 1.62rem;
+	font-weight: 670;
+	letter-spacing: -0.022em;
+}
+.brand img {
+	width: 38px;
+	height: 38px;
+}
+.site-nav {
+	box-shadow: 0 1px rgba(25, 72, 119, 0.07);
+}
+#site-menu a[aria-current]::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+}
+.hero {
+	display: grid;
+	align-items: center;
+	position: relative;
+	isolation: isolate;
+	background: #d5ebff;
+	min-height: clamp(464px, 39vw, 680px);
+	padding-block: 3vw 6.8vw;
+}
+.campus {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 56%;
+}
+.hero h1 {
+	font: 660 clamp(5rem, 7.95vw, 8.2rem)/1 var(--display);
+	letter-spacing: -0.035em;
+	margin: 0 0 0.13em -0.05em;
+}
+.team-name {
+	font-weight: 620;
+	font-size: clamp(1.25rem, 1.82vw, 1.88rem);
+	letter-spacing: 0.055em;
+}
+.intro {
+	max-width: min(24.5em, 39vw);
+	margin-top: 14px;
+	color: #304e6e;
+	line-height: 1.85;
+	font-size: clamp(1rem, 1.2vw, 1.13rem);
+}
+.intro span {
+	display: block;
+}
+.hero-actions {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+	margin-top: clamp(24px, 2.2vw, 36px);
+}
+.hero-actions a {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 46px;
+	font-weight: 560;
+	font-size: 0.96rem;
+}
+.hero-actions .action {
+	padding: 12px 26px;
+}
+.hero-actions a:not(.action) {
+	gap: 7px;
+}
+.hero-actions svg {
+	transition: transform 0.2s;
+}
+.hero-actions .action:hover svg {
+	transform: translateX(3px);
+}
+.hero-actions a:not(.action):hover svg {
+	transform: translateY(3px);
+}
+.directions h3 {
+	font-size: 1.18rem;
+}
+.directions {
+	gap: clamp(26px, 4.5vw, 72px);
+}
+.directions svg {
+	width: 33px;
+	height: 33px;
+}
+#directions {
+	padding-top: clamp(38px, 4vw, 70px);
+}
+#directions .section-heading {
+	margin-bottom: clamp(24px, 2.4vw, 36px);
+}
+@media (min-width: 1800px) {
+	.campus {
+		object-position: 50% 75%;
+	}
+}
+@media (max-width: 1023px) {
+	:root {
+		--gutter: 5vw;
+	}
+	.hero {
+		min-height: 450px;
+		padding-block: 40px 88px;
+	}
+	.campus {
+		object-position: 46% center;
+	}
+	.intro {
+		max-width: min(22em, 41vw);
+		font-size: 0.96rem;
+	}
+}
+@media (max-width: 767px) {
+	:root {
+		--gutter: clamp(20px, 5.5vw, 32px);
+	}
+	.brand {
+		font-size: 1.35rem;
+	}
+	.brand img {
+		width: 32px;
+		height: 32px;
+	}
+	#site-menu a[aria-current]::after {
+		display: none;
+	}
+	.hero {
+		display: flex;
+		flex-direction: column;
+		min-height: auto;
+		padding: 44px 0 0;
+		background: #d7ecff;
+		text-align: center;
+	}
+	.campus {
+		position: relative;
+		order: 2;
+		height: clamp(193px, 52vw, 320px);
+		object-position: 78% 50%;
+		margin-top: 0;
+		mask-image: linear-gradient(transparent, #000 20%);
+	}
+	.hero h1 {
+		font-size: clamp(3.875rem, 16.8vw, 5.5rem);
+	}
+	.team-name {
+		font-size: clamp(1rem, 4.75vw, 1.35rem);
+		letter-spacing: 0.04em;
+	}
+	.intro {
+		font-size: 0.93rem;
+		margin: 12px auto 0;
+		max-width: 22em;
+		text-wrap: balance;
+	}
+	.hero-actions {
+		justify-content: center;
+		gap: 24px;
+		margin-top: 20px;
+	}
+	.hero-actions a {
+		font-size: 0.89rem;
+	}
+	.hero-actions .action {
+		padding: 10px 20px;
+	}
+	.directions {
+		gap: 28px;
+	}
+}
+@media (max-width: 570px) {
+	.directions svg {
+		width: 26px;
+		height: 26px;
+	}
+	.directions h3 {
+		font-size: 1.08rem;
+	}
+}
