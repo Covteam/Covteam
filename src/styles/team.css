@@ -506,6 +506,32 @@ summary::-webkit-details-marker {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 32px 44px;
 	}
+	.years button {
+		display: none;
+	}
+	.year-select {
+		position: relative;
+		display: flex;
+		align-items: center;
+		color: var(--accent);
+	}
+	.year-select select {
+		appearance: none;
+		font:
+			550 1rem system-ui,
+			sans-serif;
+		color: inherit;
+		background: transparent;
+		padding: 0 25px 0 10px;
+		border: 0;
+		min-height: 44px;
+		cursor: pointer;
+	}
+	.year-select svg {
+		position: absolute;
+		right: 2px;
+		pointer-events: none;
+	}
 	.footer-links {
 		justify-content: flex-start;
 	}
@@ -557,32 +583,6 @@ summary::-webkit-details-marker {
 	}
 	.site-nav:has(.nav-toggle[hidden]) {
 		position: relative;
-	}
-	.years button {
-		display: none;
-	}
-	.year-select {
-		position: relative;
-		display: flex;
-		align-items: center;
-		color: var(--accent);
-	}
-	.year-select select {
-		appearance: none;
-		font:
-			550 1rem system-ui,
-			sans-serif;
-		color: inherit;
-		background: transparent;
-		padding: 0 25px 0 10px;
-		border: 0;
-		min-height: 44px;
-		cursor: pointer;
-	}
-	.year-select svg {
-		position: absolute;
-		right: 2px;
-		pointer-events: none;
 	}
 	.results li {
 		grid-template-columns: 36px minmax(0, 1fr) auto;
